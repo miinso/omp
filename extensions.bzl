@@ -143,8 +143,14 @@ _CHECKSUMS = {
         "x86_64-pc-windows-msvc": "2bcae8bc121698690c4e9d2e67bbfa384cb23b25e42aa471e08d53ee5f637928",
         "x86_64-unknown-linux-gnu": "ec81149f3fec96265f7b3d6e38cc20f8772c02c56318b3876e13a8c2c5eb6fea",
     },
-    # FIXME: recompute once release assets stabilize
-    # "21.1.8": {},
+    "21.1.8": {
+        "aarch64-unknown-linux-gnu": "94f3468c6147f498a704779f437f6e8b3abcabe88c97c19d058fcfafeae727da",
+        "arm64-apple-darwin": "e125d0afc6d9c9abf997b5d321016993e53140376e91e706890ec2c780e9ee00",
+        "wasm32-unknown-emscripten": "47ee70b06f6de1df6d5bbc9509827f5f1848511f9500bb972699d5e8b61745f5",
+        "x86_64-apple-darwin": "7821a76c961b7ba7f59bd5129d362af9d0e54c29d380a8ba43eb6c4105f6802f",
+        "x86_64-pc-windows-msvc": "e38977d84affd79e32e919fd5dfcdbebd0be6eacb0f34af9ee1719cdfd4da2b0",
+        "x86_64-unknown-linux-gnu": "960b56a9173c592af4c3ff3db523ca2d014d197d4f069fcca8a036f2392e761d",
+    },
 }
 
 _version_tag = tag_class(attrs = {
@@ -170,9 +176,8 @@ def _omp_impl(module_ctx):
             if tag.sha256:
                 sha256 = dict(tag.sha256)
 
-    # fall back to built-in checksums if no explicit sha256 provided
-    if not sha256 and version in _CHECKSUMS:
-        sha256 = dict(_CHECKSUMS[version])
+    # built-in checksums. an explicit one wins, for its own platform alone
+    sha256 = dict(_CHECKSUMS.get(version, {}), **sha256)
 
     omp_repository(
         name = "omp",
