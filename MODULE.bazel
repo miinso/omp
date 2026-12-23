@@ -1,6 +1,6 @@
 module(
     name = "libomp",
-    version = "21.1.8",
+    version = "21.1.8.bcr.1",
     bazel_compatibility = [">=7.0.0"],
 )
 
